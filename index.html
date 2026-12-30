@@ -29,7 +29,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo">🛒</span><span>MyCarrello</span></div><p>Privacy, trasparenza e controllo dei tuoi dati</p></header>
+<header><div class="brand"><span class="logo">🛒</span><span>MyCarrello</span></div><p id="subtitle">Privacy, trasparenza e controllo dei tuoi dati</p></header>
 <main>
 <div class="toolbar"><label for="language" style="position:absolute;left:-9999px">Language / Lingua</label><select id="language" aria-label="Language / Lingua"><option value="it">Italiano</option><option value="en">English</option></select></div>
 <article>
@@ -145,9 +145,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
 </section>
 </article>
 </main>
-<footer>MyCarrello · Privacy Policy</footer>
+<footer id="footer">MyCarrello · Informativa sulla privacy</footer>
 <script>
 const picker=document.getElementById('language'),it=document.getElementById('it'),en=document.getElementById('en');
-picker.addEventListener('change',()=>{const english=picker.value==='en';it.hidden=english;en.hidden=!english;document.documentElement.lang=english?'en':'it';document.title=english?'Privacy Policy — MyCarrello':'Informativa sulla privacy — MyCarrello';});
+const subtitle=document.getElementById('subtitle'),footer=document.getElementById('footer');
+function setLanguage(){
+  const english=picker.value==='en';
+  it.hidden=english; en.hidden=!english;
+  document.documentElement.lang=english?'en':'it';
+  document.title=english?'Privacy Policy — MyCarrello':'Informativa sulla privacy — MyCarrello';
+  subtitle.textContent=english?'Privacy, transparency and control of your data':'Privacy, trasparenza e controllo dei tuoi dati';
+  footer.textContent=english?'MyCarrello · Privacy Policy':'MyCarrello · Informativa sulla privacy';
+}
+picker.addEventListener('change',setLanguage);
+setLanguage();
 </script>
 </body></html>
